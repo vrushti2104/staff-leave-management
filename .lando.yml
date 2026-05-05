@@ -1,0 +1,32 @@
+name: staff-leave-management
+recipe: laravel
+config:
+  webroot: public
+  php: '8.2'
+  database: mysql:8.0
+
+services:
+  appserver:
+    build_as_root:
+      - apt-get update -y
+  database:
+    type: mysql:8.0
+    creds:
+      user: laravel
+      password: laravel
+      database: staff_leave
+  pma:
+    type: phpmyadmin
+    hosts:
+     - database
+
+
+tooling:
+  artisan:
+    service: appserver
+  composer:
+    service: appserver
+  npm:
+    service: appserver
+  php:
+    service: appserver
